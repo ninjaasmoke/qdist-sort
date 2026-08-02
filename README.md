@@ -27,14 +27,8 @@ shipped configuration that turns 23 levels into 3:
 
 ```mermaid
 flowchart LR
-    subgraph bin["binary quicksort: about 23 levels"]
-        direction TB
-        q0(["10⁷"]) --> q1(["5·10⁶"]) --> q2(["2.5·10⁶"]) --> q3(["···"]) --> q4(["≤ 48"])
-    end
-    subgraph qd["qdist at k=64: 3 levels"]
-        direction TB
-        d0(["10⁷"]) --> d1(["1.6·10⁵"]) --> d2(["2.4·10³"]) --> d3(["≤ 48"])
-    end
+    q0(["binary quicksort<br/>10⁷"]) --> q1(["5·10⁶"]) --> q2(["2.5·10⁶"]) --> q3(["···<br/>about 23 levels"]) --> q4(["≤ 48"])
+    d0(["qdist at k=64<br/>10⁷"]) --> d1(["1.6·10⁵"]) --> d2(["2.4·10³"]) --> d3(["≤ 48"])
 ```
 
 Each arrow is one full streaming traversal of the data it covers, and 48 is the base case
